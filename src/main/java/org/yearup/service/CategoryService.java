@@ -35,12 +35,15 @@ public class CategoryService
 
     public Category update(int categoryId, Category category)
     {
-        // update category and return the updated category
-        return null;
+        Category old = getById(categoryId);
+        old.setName(category.getName());
+        old.setDescription(category.getDescription());
+        return categoryRepository.save(old);
     }
 
     public void delete(int categoryId)
     {
-        // delete category
+        getById(categoryId);
+        categoryRepository.deleteById(categoryId);
     }
 }
