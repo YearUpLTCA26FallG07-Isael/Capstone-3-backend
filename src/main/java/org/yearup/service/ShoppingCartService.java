@@ -1,6 +1,8 @@
 package org.yearup.service;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 import org.yearup.models.CartItem;
 import org.yearup.models.Product;
 import org.yearup.models.ShoppingCart;
@@ -40,4 +42,22 @@ public class ShoppingCartService
     }
 
     // add additional methods here
+    public ShoppingCart addProduct(int userId, int productId){
+        Product product = productService.getById(productId);
+        if(product == null){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found");
+        }
+        CartItem cartItem = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+        if(cartItem == null){
+            cartItem = new CartItem();
+            cartItem.setUserId(userId);
+            cartItem.setProductId(productId);
+            cartItem.setQuantity(1);
+        }
+        else{
+            cartItem.setQuantity(cartItem.getQuantity() + 1);
+        }
+        shoppingCartRepository.save(cartItem);
+        return getByUserId(userId);
+    }
 }
