@@ -6,7 +6,7 @@ The backend uses Spring Boot and MySQL to manage products, categories, user acco
 
 ## Frontend Repository
 
-[Golden Groove Records — Frontend]([https://github.com/YearUpLTCA26FallG07-Isael/Capstone-3-frontend](https://github.com/YearUpLTCA26FallG07-Isael/Golden-Groove-Records-frontend))
+[Golden Groove Records — Frontend](https://github.com/YearUpLTCA26FallG07-Isael/Golden-Groove-Records-frontend)
 
 ## Features
 
